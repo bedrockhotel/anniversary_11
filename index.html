@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEDROCK - Undian</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:25px 20px 30px;color:#fff;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(245,197,24,.45) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 15%, rgba(245,197,24,.35) 0%, transparent 45%),
+    radial-gradient(ellipse at 50% 100%, rgba(245,197,24,.25) 0%, transparent 50%),
+    linear-gradient(180deg,#0a2a6b 0%, #071a45 45%, #020a25 100%);
+}
+.top{ text-align:center; margin-bottom:18px; }
+.top small{ letter-spacing:4px; font-size:11px; color:#ffd700; }
+.top h1{ font-size:26px; letter-spacing:2px; margin:6px 0 2px; }
+.top h1 span{ color:#ffd700; }
+.top p{ font-size:11px; letter-spacing:3px; color:#fff; }
+.top .date{ display:inline-block; margin-top:8px; background:#ffd700; color:#000; font-weight:800; font-size:11px; padding:5px 12px; border-radius:20px; }
+.card{background:rgba(4,15,40,.88);border:2px solid #f5c518;border-radius:20px;padding:28px;width:100%;max-width:420px;text-align:center;box-shadow:0 0 45px rgba(245,197,24,.35)}
+.logo{font-size:48px;font-weight:900;letter-spacing:4px}
+.logo span{color:#f5c518}
+.sub{color:#ffd700;font-size:13px;letter-spacing:2px;margin-bottom:22px}
+label{display:block;text-align:left;font-size:12px;letter-spacing:1px;color:#fff;margin:14px 0 6px}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#fff;color:#000;font-size:16px;outline:none}
+button{width:100%;margin-top:25px;padding:15px;border:none;border-radius:12px;background:linear-gradient(180deg,#ffe27a,#f5c518);color:#000;font-weight:800;font-size:16px;cursor:pointer}
+#result{display:none;margin-top:20px;padding:20px;background:#1a2a1a;border:1px solid #2ecc71;border-radius:15px}
+#nomor{font-size:52px;font-weight:900;letter-spacing:5px;margin:10px 0}
+#loading{display:none;margin-top:15px;color:#f5c518}
+</style>
+</head>
+<body>
+<div class="top">
+  <small>EXCELLENT SERVICE EXPERIENCE & CULTURE OF EXCELLENCE</small>
+  <h1><span>11th</span> ANNIVERSARY</h1>
+  <p>ONE TEAM, ONE FAMILY</p>
+  <div class="date">12 NOVEMBER 2026</div>
+</div>
+<div class="card">
+<div class="logo">BED<span>ROCK</span></div>
+<div class="sub">UNDIAN • ISI FORM • DAPAT NOMOR</div>
+<form id="form">
+<label>NAMA LENGKAP</label>
+<input type="text" id="nama" placeholder="Contoh: Nama Anda" required>
+<label>DEPARTMENT</label>
+<select id="department" required>
+<option value="">-- Pilih Department --</option>
+<option>General Manager</option>
+<option>FB Product</option><option>FB Service</option><option>Housekeeping</option><option>Front Office</option><option>Engineering</option><option>Security</option><option>HR</option><option>Accounting</option><option>Sales & Marketing</option><option>Lainnya</option>
+</select>
+<button type="submit" id="btn">AMBIL NOMOR UNDIAN 🎟️</button>
+<div id="loading">⏳ Generate nomor Hoki...</div>
+</form>
+<div id="result"><h2>✅ NOMOR HOKI KAMU!</h2><div id="nomor"></div><p>Screenshot ini! Tunjukin ke MC pas pengundian!</p></div>
+</div>
+<script>
+const URL = "https://script.google.com/macros/s/AKfycbwO7wK6pNz9riA9LBerUAIsOxf9A_CYl6nkVsBG4HkIlHNWbbS704u9Cv9pq5DeLxjW/exec";
+document.getElementById('form').addEventListener('submit', async (e)=>{
+e.preventDefault();
+const btn=document.getElementById('btn');
+const nama=document.getElementById('nama').value;
+const department=document.getElementById('department').value;
+if(!nama || !department) return alert('Isi Nama & Department dulu bro!');
+btn.disabled=true; btn.innerText='Lagi Proses...';
+document.getElementById('loading').style.display='block';
+try{
+const res=await fetch(URL,{method:'POST',body:JSON.stringify({nama,department})});
+const data=await res.json();
+document.getElementById('nomor').innerText=data.nomor;
+document.getElementById('result').style.display='block';
+document.getElementById('form').style.display='none';
+}catch(err){ alert('Gagal bro, coba lagi! '+err); btn.disabled=false; btn.innerText='AMBIL NOMOR UNDIAN 🎟️'; }
+document.getElementById('loading').style.display='none';
+});
+</script>
+</body>
+</html>
