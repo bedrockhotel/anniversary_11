@@ -31,6 +31,7 @@ button{width:100%;margin-top:25px;padding:15px;border:none;border-radius:12px;ba
 #result{display:none;margin-top:20px;padding:20px;background:#1a2a1a;border:1px solid #2ecc71;border-radius:15px}
 #nomor{font-size:52px;font-weight:900;letter-spacing:5px;margin:10px 0}
 #loading{display:none;margin-top:15px;color:#f5c518}
+.warn{margin-top:12px;background:rgba(245,197,24,.15);border:1px solid #f5c518;padding:10px;border-radius:10px;font-size:12px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -44,8 +45,8 @@ button{width:100%;margin-top:25px;padding:15px;border:none;border-radius:12px;ba
 <div class="logo">BED<span>ROCK</span></div>
 <div class="sub">UNDIAN • ISI FORM • DAPAT NOMOR</div>
 <form id="form">
-<label>NAMA LENGKAP</label>
-<input type="text" id="nama" placeholder="Contoh: Nama Anda" required>
+<label>NAMA LENGKAP *</label>
+<input type="text" id="nama" placeholder="Contoh: Eka Siswandika" required>
 <label>DEPARTMENT</label>
 <select id="department" required>
 <option value="">-- Pilih Department --</option>
@@ -54,23 +55,50 @@ button{width:100%;margin-top:25px;padding:15px;border:none;border-radius:12px;ba
 </select>
 <button type="submit" id="btn">AMBIL NOMOR UNDIAN 🎟️</button>
 <div id="loading">⏳ Generate nomor Hoki...</div>
+<div class="warn">⚠️ Wajib Nama Lengkap (minimal 2 kata).<br>1 HP = 1 Nomor. Setelah daftar, HP ini terkunci.</div>
 </form>
-<div id="result"><h2>✅ NOMOR HOKI KAMU!</h2><div id="nomor"></div><p>Screenshot ini! Tunjukin ke MC pas pengundian!</p></div>
+<div id="result"><h2>✅ NOMOR HOKI KAMU!</h2><div id="nomor"></div><p id="infoNama" style="font-size:13px;margin-top:8px"></p><p>Screenshot ini! Tunjukin ke MC pas pengundian!</p><p style="font-size:12px;margin-top:10px;color:#ffd700">Refresh pun nomor kamu tetap ini. Tidak bisa daftar lagi di HP ini.</p></div>
 </div>
 <script>
 const URL = "https://script.google.com/macros/s/AKfycbwO7wK6pNz9riA9LBerUAIsOxf9A_CYl6nkVsBG4HkIlHNWbbS704u9Cv9pq5DeLxjW/exec";
+
+// 1. CEK KALO HP INI UDAH DAFTAR - LANGSUNG TAMPILIN NOMOR LAMA
+const saved = localStorage.getItem('bedrock_anniv_11');
+if(saved){
+  const data = JSON.parse(saved);
+  document.getElementById('nomor').innerText = data.nomor;
+  document.getElementById('infoNama').innerText = data.nama + ' - ' + data.department;
+  document.getElementById('result').style.display = 'block';
+  document.getElementById('form').style.display = 'none';
+}
+
 document.getElementById('form').addEventListener('submit', async (e)=>{
 e.preventDefault();
 const btn=document.getElementById('btn');
-const nama=document.getElementById('nama').value;
+const nama=document.getElementById('nama').value.trim();
 const department=document.getElementById('department').value;
-if(!nama || !department) return alert('Isi Nama & Department dulu bro!');
+
+// 2. VALIDASI NAMA LENGKAP - MINIMAL 2 KATA
+const kata = nama.split(' ').filter(w => w.length > 0);
+if(kata.length < 2){
+  return alert('Wajib isi NAMA LENGKAP bro! Contoh: Eka Siswandika. Tidak boleh 1 kata doang!');
+}
+if(nama.length < 5){
+  return alert('Nama lengkap terlalu pendek bro!');
+}
+if(!department) return alert('Isi Nama & Department dulu bro!');
+
 btn.disabled=true; btn.innerText='Lagi Proses...';
 document.getElementById('loading').style.display='block';
 try{
 const res=await fetch(URL,{method:'POST',body:JSON.stringify({nama,department})});
 const data=await res.json();
+
+// 3. KUNCI HP INI - SIMPAN NOMORNYA
+localStorage.setItem('bedrock_anniv_11', JSON.stringify({nama: nama.toUpperCase(), department, nomor: data.nomor}));
+
 document.getElementById('nomor').innerText=data.nomor;
+document.getElementById('infoNama').innerText = nama.toUpperCase() + ' - ' + department;
 document.getElementById('result').style.display='block';
 document.getElementById('form').style.display='none';
 }catch(err){ alert('Gagal bro, coba lagi! '+err); btn.disabled=false; btn.innerText='AMBIL NOMOR UNDIAN 🎟️'; }
