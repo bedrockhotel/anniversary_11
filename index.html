@@ -39,14 +39,14 @@ button{width:100%;margin-top:25px;padding:15px;border:none;border-radius:12px;ba
   <small>EXCELLENT SERVICE EXPERIENCE & CULTURE OF EXCELLENCE</small>
   <h1><span>11th</span> ANNIVERSARY</h1>
   <p>ONE TEAM, ONE FAMILY</p>
-  <div class="date">12 NOVEMBER 2026</div>
+  <div class="date">12 DECEMBER 2026</div>
 </div>
 <div class="card">
 <div class="logo">BED<span>ROCK</span></div>
 <div class="sub">UNDIAN • ISI FORM • DAPAT NOMOR</div>
 <form id="form">
 <label>NAMA LENGKAP *</label>
-<input type="text" id="nama" placeholder="Contoh: Eka Siswandika" required>
+<input type="text" id="nama" placeholder="Contoh: Eka S" required>
 <label>DEPARTMENT</label>
 <select id="department" required>
 <option value="">-- Pilih Department --</option>
@@ -57,7 +57,7 @@ button{width:100%;margin-top:25px;padding:15px;border:none;border-radius:12px;ba
 <div id="loading">⏳ Generate nomor Hoki...</div>
 <div class="warn">⚠️ Wajib Nama Lengkap (minimal 2 kata).<br>1 HP = 1 Nomor. Setelah daftar, HP ini terkunci.</div>
 </form>
-<div id="result"><h2>✅ NOMOR HOKI KAMU!</h2><div id="nomor"></div><p id="infoNama" style="font-size:13px;margin-top:8px"></p><p>Screenshot ini! Tunjukin ke MC pas pengundian!</p><p style="font-size:12px;margin-top:10px;color:#ffd700">Refresh pun nomor kamu tetap ini. Tidak bisa daftar lagi di HP ini.</p></div>
+<div id="result"><h2>✅ NOMOR HOKI KAMU!</h2><div id="nomor"></div><p id="infoNama" style="font-size:13px;margin-top:8px"></p><p>Screenshot ini! Jika Menang Tunjukin ke Panitia pas pengundian!</p><p style="font-size:12px;margin-top:10px;color:#ffd700">Refresh pun nomor kamu tetap ini. Tidak bisa daftar lagi di HP ini.</p></div>
 </div>
 <script>
 const URL = "https://script.google.com/macros/s/AKfycbwO7wK6pNz9riA9LBerUAIsOxf9A_CYl6nkVsBG4HkIlHNWbbS704u9Cv9pq5DeLxjW/exec";
@@ -81,12 +81,12 @@ const department=document.getElementById('department').value;
 // 2. VALIDASI NAMA LENGKAP - MINIMAL 2 KATA
 const kata = nama.split(' ').filter(w => w.length > 0);
 if(kata.length < 2){
-  return alert('Wajib isi NAMA LENGKAP bro! Contoh: Eka Siswandika. Tidak boleh 1 kata doang!');
+  return alert('Wajib isi NAMA LENGKAP YA! Contoh: Eka S. Tidak boleh 1 kata!');
 }
-if(nama.length < 5){
-  return alert('Nama lengkap terlalu pendek bro!');
+if(nama.length < 3){
+  return alert('Nama lengkap terlalu pendek!');
 }
-if(!department) return alert('Isi Nama & Department dulu bro!');
+if(!department) return alert('Isi Nama & Department dulu!');
 
 btn.disabled=true; btn.innerText='Lagi Proses...';
 document.getElementById('loading').style.display='block';
